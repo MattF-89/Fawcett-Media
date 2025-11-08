@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0b0c10;
+  --card: #12141a;
+  --muted: #d2d6db;
+  --goldA: #e6c660; /* warm amber */
+  --goldB: #d4af37; /* molten gold */
+}
+
+html, body { height: 100%; }
+body {
+  @apply text-white;
+  background: var(--bg);
+  background-image: theme('backgroundImage.hero-bg');
+  line-height: 1.6;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial;
+}
+
+a { @apply text-white/90; }
+a:hover { text-decoration: underline; }
+
+.btn {
+  @apply inline-block rounded-xl border border-yellow-200/60 px-4 py-3 font-semibold shadow-goldring;
+  background: linear-gradient(180deg, rgba(230,198,96,.20), rgba(212,175,55,.08));
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 10px 30px rgba(212,175,55,.25); }
+
+.card {
+  @apply rounded-2xl border border-white/10 shadow-deep;
+  background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+}
+
+.gold-text {
+  background: linear-gradient(90deg, var(--goldA), var(--goldB));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-ring { box-shadow: 0 0 0 2px rgba(230,198,96,.25), 0 0 40px rgba(230,198,96,.15); }
+
+/* Smooth scroll */
+html { scroll-behavior: smooth; }
